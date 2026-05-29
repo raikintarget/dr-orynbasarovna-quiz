@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Orynbasarovna — Кәсіби массаж маманы бол!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F0F4F8;
+  --bg-light:#F7F9FC;
+  --card:#FFFFFF;
+  --primary:#00B4D8;
+  --primary-dark:#0096B7;
+  --primary-deeper:#007A96;
+  --primary-pale:#E0F7FA;
+  --primary-glow:rgba(0,180,216,0.12);
+  --accent:#00D4AA;
+  --accent-light:#E0FFF6;
+  --text:#1A2B3C;
+  --text-mid:#4A5E6F;
+  --text-light:#8A9BAE;
+  --text-muted:#B0BEC5;
+  --border:#E8EDF2;
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.04);
+  --shadow:0 4px 20px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.08);
+  --shadow-teal:0 4px 20px rgba(0,180,216,0.15);
+  --radius:16px;
+  --radius-sm:12px;
+  --radius-xs:8px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width:480px;margin:0 auto;padding:16px 12px 40px;
+}
+
+/* ——— TOP BAR ——— */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);border-radius:var(--radius);
+  padding:12px 16px;margin-bottom:12px;
+  box-shadow:var(--shadow-sm);
+}
+.topbar-brand{
+  display:flex;align-items:center;gap:10px;
+}
+.topbar-logo{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:0.7rem;
+}
+.topbar-name{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:0.82rem;
+  color:var(--text);line-height:1.2;
+}
+.topbar-name small{
+  display:block;font-weight:500;font-size:0.68rem;color:var(--text-light);
+}
+.topbar-badge{
+  padding:5px 12px;border-radius:20px;font-size:0.68rem;font-weight:700;
+  background:var(--primary-pale);color:var(--primary-dark);
+  letter-spacing:0.3px;
+}
+
+/* ——— PROGRESS ——— */
+.progress-section{
+  background:var(--card);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm);
+}
+.progress-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+}
+.progress-label{font-size:0.78rem;color:var(--text-mid);font-weight:600}
+.progress-count{
+  font-size:0.78rem;color:var(--primary);font-weight:700;
+}
+.progress-track{
+  background:var(--bg);border-radius:10px;height:6px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;border-radius:10px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  transition:width .5s cubic-bezier(.4,0,.2,1);width:0;
+}
+.step-indicators{
+  display:flex;gap:4px;margin-top:10px;
+}
+.step-ind{
+  flex:1;height:3px;border-radius:2px;background:var(--border);transition:all .3s;
+}
+.step-ind.done{background:var(--primary)}
+.step-ind.active{background:var(--accent)}
+
+/* ——— QUIZ CARD ——— */
+.quiz-card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+  animation:slideUp .45s cubic-bezier(.23,1,.32,1);
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card-visual{
+  width:100%;height:200px;
+  background:linear-gradient(135deg,var(--primary-pale),#E0F2F1);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.card-visual::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:30px;
+  background:linear-gradient(transparent,var(--card));
+}
+.card-visual svg{width:100%;height:100%;position:relative;z-index:1}
+
+.card-content{padding:20px 20px 24px}
+
+.q-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:20px;
+  background:var(--primary-pale);
+  font-size:0.7rem;font-weight:700;color:var(--primary-dark);
+  margin-bottom:12px;letter-spacing:0.5px;
+}
+.q-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--primary);
+}
+.q-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.05rem;
+  color:var(--text);line-height:1.4;margin-bottom:4px;
+}
+.q-subtitle{
+  font-size:0.82rem;color:var(--text-light);line-height:1.5;margin-bottom:18px;
+}
+
+/* ——— OPTIONS ——— */
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);
+  background:var(--card);
+  cursor:pointer;transition:all .25s cubic-bezier(.23,1,.32,1);
+  position:relative;
+}
+.opt:hover{
+  border-color:var(--primary);
+  background:var(--primary-pale);
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-teal);
+}
+.opt:active{transform:scale(0.985)}
+
+.opt-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:var(--bg-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;transition:all .25s;
+  border:1.5px solid var(--border);
+}
+.opt:hover .opt-icon{
+  background:var(--primary);border-color:var(--primary);
+  transform:scale(1.05);
+  box-shadow:0 4px 12px rgba(0,180,216,0.25);
+}
+.opt:hover .opt-icon span{filter:grayscale(1) brightness(10)}
+
+.opt-text{
+  font-weight:600;font-size:0.88rem;color:var(--text);
+  flex:1;line-height:1.35;
+}
+
+.opt-check{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  border:2px solid var(--border);transition:all .25s;
+  display:flex;align-items:center;justify-content:center;
+}
+.opt:hover .opt-check{border-color:var(--primary)}
+.opt.selected{border-color:var(--primary);background:var(--primary-pale)}
+.opt.selected .opt-icon{background:var(--primary);border-color:var(--primary)}
+.opt.selected .opt-icon span{filter:grayscale(1) brightness(10)}
+.opt.selected .opt-check{
+  background:var(--primary);border-color:var(--primary);
+}
+.opt.selected .opt-check::after{
+  content:'';width:6px;height:6px;border-radius:50%;background:#fff;
+}
+
+/* ——— START SCREEN ——— */
+.start-card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+  animation:slideUp .5s ease;
+}
+.start-hero{
+  width:100%;height:220px;
+  background:linear-gradient(135deg,#E0F7FA,#B2EBF2,#E0F2F1);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.start-hero::before{
+  content:'';position:absolute;top:-50%;right:-30%;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,180,216,0.08),transparent 70%);
+}
+.start-hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:50px;
+  background:linear-gradient(transparent,var(--card));
+}
+.start-body{padding:4px 22px 28px;text-align:center}
+.start-body h2{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:1.3rem;
+  color:var(--text);margin-bottom:6px;line-height:1.3;
+}
+.start-doc{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.82rem;color:var(--primary-dark);font-weight:700;
+  margin-bottom:14px;
+}
+.start-doc::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+}
+.start-body p{
+  font-size:0.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:18px;
+}
+
+.stats-row{
+  display:flex;gap:6px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;
+}
+.stat-chip{
+  display:flex;align-items:center;gap:5px;
+  padding:8px 14px;border-radius:10px;
+  background:var(--bg-light);border:1px solid var(--border);
+  font-size:0.72rem;font-weight:700;color:var(--text-mid);
+}
+.stat-chip .num{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;color:var(--primary);font-size:0.82rem;
+}
+
+.start-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 40px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;
+  cursor:pointer;transition:all .3s;letter-spacing:0.2px;
+  box-shadow:0 4px 16px rgba(0,180,216,0.3);
+}
+.start-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(0,180,216,0.4);
+}
+.start-btn:active{transform:scale(0.97)}
+.start-btn svg{width:18px;height:18px}
+
+/* ——— RESULT ——— */
+.result-card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+  animation:slideUp .5s ease;
+}
+.result-hero{
+  width:100%;height:180px;
+  background:linear-gradient(135deg,#E8F5E9,#C8E6C9,#A5D6A7);
+  display:flex;align-items:center;justify-content:center;
+}
+.result-body{padding:24px 20px 28px;text-align:center}
+.result-body h2{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:1.3rem;
+  color:var(--text);margin-bottom:4px;
+}
+.result-body .doc-line{
+  font-size:0.82rem;color:var(--primary);font-weight:700;margin-bottom:14px;
+}
+.result-body p{
+  font-size:0.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:18px;
+}
+
+.facts-grid{
+  display:flex;flex-direction:column;gap:8px;margin-bottom:20px;text-align:left;
+}
+.fact-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:var(--radius-xs);
+  background:var(--bg-light);border:1px solid var(--border);
+}
+.fact-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:var(--primary-pale);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.fact-txt{font-size:0.8rem;color:var(--text-mid);font-weight:500;line-height:1.35}
+.fact-txt strong{color:var(--text);font-weight:700}
+
+.answers-wrap{
+  text-align:left;padding:14px;border-radius:var(--radius-xs);
+  background:var(--bg-light);border:1px solid var(--border);margin-bottom:20px;
+}
+.ans-item{
+  display:flex;gap:8px;padding:4px 0;font-size:0.78rem;color:var(--text-mid);
+}
+.ans-item .n{color:var(--primary);font-weight:800;min-width:16px}
+.ans-item strong{color:var(--text)}
+
+.wa-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 36px;border-radius:14px;border:none;
+  background:linear-gradient(135deg,#25D366,#20BA5C);
+  color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;
+  cursor:pointer;transition:all .3s;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,0.3);
+  animation:waPulse 2.5s infinite;
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,0.45)}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.3)}
+  50%{box-shadow:0 4px 32px rgba(37,211,102,0.55)}
+}
+.wa-btn svg{width:20px;height:20px}
+
+.hidden{display:none!important}
+
+@media(max-width:420px){
+  .container{padding:10px 8px 30px}
+  .card-visual{height:170px}
+  .card-content{padding:16px 14px 20px}
+  .q-title{font-size:0.98rem}
+  .opt{padding:12px 14px}
+  .start-body h2{font-size:1.15rem}
+  .stats-row{gap:4px}
+  .stat-chip{padding:6px 10px;font-size:0.68rem}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+<!-- ====== TOP BAR ====== -->
+<div class="topbar" id="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">Dr</div>
+    <div class="topbar-name">
+      Dr. Orynbasarovna
+      <small>Кәсіби массаж оқыту</small>
+    </div>
+  </div>
+  <div class="topbar-badge">🩺 Clinic</div>
+</div>
+
+<!-- ====== START ====== -->
+<div id="startScreen" class="start-card">
+  <div class="start-hero">
+    <svg viewBox="0 0 480 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B4D8"/><stop offset="1" stop-color="#00D4AA"/></linearGradient>
+      </defs>
+      <!-- Decorative circles -->
+      <circle cx="400" cy="40" r="80" fill="#00B4D8" opacity="0.04"/>
+      <circle cx="80" cy="180" r="60" fill="#00D4AA" opacity="0.04"/>
+      <!-- Hands healing spine -->
+      <g transform="translate(240,105)">
+        <!-- Left hand -->
+        <path d="M-55 15 C-65 0,-60 -25,-40 -30 C-35 -15,-40 5,-45 18Z" fill="#00B4D8" opacity="0.15"/>
+        <path d="M-48 20 C-55 5,-50 -20,-35 -25 C-30 -10,-35 8,-40 22Z" fill="#00B4D8" opacity="0.2"/>
+        <!-- Right hand -->
+        <path d="M55 15 C65 0,60 -25,40 -30 C35 -15,40 5,45 18Z" fill="#00B4D8" opacity="0.15"/>
+        <path d="M48 20 C55 5,50 -20,35 -25 C30 -10,35 8,40 22Z" fill="#00B4D8" opacity="0.2"/>
+        <!-- Spine -->
+        <ellipse cx="0" cy="-40" rx="5" ry="6" fill="#00B4D8" opacity="0.2"/>
+        <ellipse cx="0" cy="-26" rx="5.5" ry="6" fill="#00B4D8" opacity="0.22"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="6.5" fill="#00B4D8" opacity="0.25"/>
+        <ellipse cx="0" cy="3" rx="6" ry="6.5" fill="#00B4D8" opacity="0.22"/>
+        <ellipse cx="0" cy="18" rx="5.5" ry="6" fill="#00B4D8" opacity="0.2"/>
+        <ellipse cx="0" cy="32" rx="5" ry="6" fill="#00B4D8" opacity="0.18"/>
+        <!-- Energy pulse -->
+        <circle cx="0" cy="0" r="30" fill="none" stroke="#00B4D8" stroke-width="1" opacity="0.15"><animate attributeName="r" values="25;40;25" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.03;0.2" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="0" r="50" fill="none" stroke="#00D4AA" stroke-width="0.8" opacity="0.1"><animate attributeName="r" values="40;58;40" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.12;0.02;0.12" dur="3.5s" repeatCount="indefinite"/></circle>
+      </g>
+      <!-- Sparkles -->
+      <circle cx="130" cy="50" r="3" fill="#00B4D8" opacity="0.25"><animate attributeName="opacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="360" cy="60" r="2.5" fill="#00D4AA" opacity="0.2"><animate attributeName="opacity" values="0.1;0.35;0.1" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="165" r="2" fill="#00B4D8" opacity="0.15"/>
+      <circle cx="340" cy="170" r="2" fill="#00D4AA" opacity="0.15"/>
+      <text x="240" y="195" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#0096B7" opacity="0.3">КӘСІБИ МАССАЖ ОҚЫТУ</text>
+    </svg>
+  </div>
+  <div class="start-body">
+    <h2>Кәсіби массаж маманы болғыңыз келе ме?</h2>
+    <div class="start-doc">Лариса Орынбасаровна · Бас дәрігер</div>
+    <p>6 сұраққа жауап беріңіз — сізге <strong>қай мамандық сәйкес</strong> екенін және <strong>қалай бастау</strong> керектігін айтамыз</p>
+    <div class="stats-row">
+      <span class="stat-chip"><span class="num">20</span> жыл тәжірибе</span>
+      <span class="stat-chip"><span class="num">10 000+</span> шәкірт</span>
+      <span class="stat-chip"><span class="num">7</span> күнде нәтиже</span>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">
+      Тесттен өту
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ====== QUIZ ====== -->
+<div id="quizSection" class="hidden">
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label" id="progressLabel">Сұрақ 1 / 6</span>
+      <span class="progress-count" id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="step-indicators" id="stepInds"></div>
+  </div>
+
+  <div class="quiz-card" id="quizCard">
+    <div class="card-visual" id="cardVisual"></div>
+    <div class="card-content">
+      <div class="q-badge" id="qBadge">Сұрақ 1</div>
+      <div class="q-title" id="qTitle"></div>
+      <div class="q-subtitle" id="qSub"></div>
+      <div class="options" id="optsWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== RESULT ====== -->
+<div id="resultSection" class="hidden"></div>
+
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "77765523105";
+const TOTAL = 6;
+
+const questions = [
+  {
+    q: "МАССАЖ САЛАСЫ СІЗДІ НЕ ҮШІН ҚЫЗЫҚТЫРАДЫ?",
+    sub: "Жауабыңыз — сізге дұрыс бағытты табуға көмектеседі",
+    opts: [
+      {t:"Жақсы табыс табатын кәсіп іздеп жүрмін", icon:"💰"},
+      {t:"Үйден шықпай-ақ жұмыс істегім келеді", icon:"🏠"},
+      {t:"Өз балама / жақындарыма массаж жасағым келеді", icon:"👶"},
+      {t:"Кәсібімді ауыстырып, жаңа бағытта дамығым келеді", icon:"🔄"},
+      {t:"Бұрыннан қызығамын, бірақ қайдан бастау білмеймін", icon:"✨"}
+    ],
+    svg: `<svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="480" height="200" fill="#E0F7FA" opacity="0.3"/>
+      <circle cx="380" cy="30" r="60" fill="#00B4D8" opacity="0.03"/>
+      <circle cx="100" cy="170" r="50" fill="#00D4AA" opacity="0.03"/>
+      <!-- Person thinking -->
+      <circle cx="180" cy="110" r="18" fill="#B2EBF2"/>
+      <ellipse cx="180" cy="98" rx="12" ry="14" fill="#80DEEA"/>
+      <rect x="169" y="112" width="22" height="30" rx="7" fill="#80DEEA"/>
+      <!-- Thought bubbles -->
+      <circle cx="215" cy="85" r="4" fill="#B2EBF2"/>
+      <circle cx="230" cy="70" r="7" fill="#B2EBF2"/>
+      <!-- Dream icons -->
+      <circle cx="290" cy="50" r="24" fill="#fff" stroke="#00B4D8" stroke-width="1.5" opacity="0.8"/><text x="290" y="57" text-anchor="middle" font-size="18">💰</text>
+      <circle cx="345" cy="85" r="22" fill="#fff" stroke="#00D4AA" stroke-width="1.5" opacity="0.8"/><text x="345" y="92" text-anchor="middle" font-size="16">👶</text>
+      <circle cx="320" cy="140" r="22" fill="#fff" stroke="#00B4D8" stroke-width="1.5" opacity="0.8"/><text x="320" y="147" text-anchor="middle" font-size="16">🏠</text>
+      <circle cx="265" cy="130" r="20" fill="#fff" stroke="#00D4AA" stroke-width="1.5" opacity="0.8"/><text x="265" y="137" text-anchor="middle" font-size="15">🔄</text>
+      <text x="240" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9" fill="#0096B7" opacity="0.3">Сіздің мақсатыңыз — біздің бағытымыз</text>
+    </svg>`
+  },
+  {
+    q: "КӘСІБИ МАССАЖИСТ 30+ ДИАГНОЗДЫ ЕМДЕЙ АЛАТЫНЫН БІЛЕСІЗ БЕ?",
+    sub: "Тек медицинаға негізделген техникалармен — жай сипалау емес!",
+    opts: [
+      {t:"Жоқ, бірінші рет естіп тұрмын — қызық!", icon:"😲"},
+      {t:"Естігенмін, бірақ қалай екенін толық білмеймін", icon:"🤔"},
+      {t:"Иә, сондықтан да осы салаға келдім!", icon:"🔥"}
+    ],
+    svg: `<svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="480" height="200" fill="#E0F7FA" opacity="0.2"/>
+      <!-- Body before -->
+      <g transform="translate(140,90)">
+        <ellipse cx="0" cy="-25" rx="14" ry="16" fill="#FFCDD2" opacity="0.7"/>
+        <rect x="-12" y="-8" width="24" height="40" rx="8" fill="#FFCDD2" opacity="0.6"/>
+        <!-- Pain dots -->
+        <circle cx="-15" cy="-20" r="5" fill="#EF5350" opacity="0.3"><animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/></circle>
+        <circle cx="12" cy="-10" r="4" fill="#EF5350" opacity="0.25"><animate attributeName="r" values="2.5;5;2.5" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="-5" cy="15" r="4.5" fill="#EF5350" opacity="0.25"><animate attributeName="r" values="3;5.5;3" dur="2.2s" repeatCount="indefinite"/></circle>
+        <circle cx="10" cy="25" r="4" fill="#EF5350" opacity="0.2"><animate attributeName="r" values="2.5;5;2.5" dur="1.6s" repeatCount="indefinite"/></circle>
+        <text x="0" y="58" text-anchor="middle" font-size="8" fill="#EF5350" font-weight="700" opacity="0.5">БҰРЫН</text>
+      </g>
+      <!-- Arrow -->
+      <path d="M200 90 L260 90" stroke="#00B4D8" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="265,90 258,85 258,95" fill="#00B4D8"/>
+      <rect x="210" y="75" width="45" height="18" rx="9" fill="#00B4D8" opacity="0.1"/>
+      <text x="232" y="88" text-anchor="middle" font-size="8" fill="#00B4D8" font-weight="700">30+</text>
+      <!-- Body after -->
+      <g transform="translate(330,90)">
+        <ellipse cx="0" cy="-25" rx="14" ry="16" fill="#A5D6A7" opacity="0.7"/>
+        <rect x="-12" y="-8" width="24" height="40" rx="8" fill="#A5D6A7" opacity="0.6"/>
+        <!-- Check marks -->
+        <circle cx="-12" cy="-18" r="5" fill="#4CAF50" opacity="0.3"/><path d="M-15 -18 L-12 -15 L-8 -21" stroke="#fff" stroke-width="1.3" fill="none"/>
+        <circle cx="10" cy="0" r="5" fill="#4CAF50" opacity="0.3"/><path d="M7 0 L10 3 L14 -3" stroke="#fff" stroke-width="1.3" fill="none"/>
+        <circle cx="-5" cy="20" r="5" fill="#4CAF50" opacity="0.3"/><path d="M-8 20 L-5 23 L-1 17" stroke="#fff" stroke-width="1.3" fill="none"/>
+        <text x="0" y="58" text-anchor="middle" font-size="8" fill="#4CAF50" font-weight="700" opacity="0.6">КЕЙІН</text>
+      </g>
+      <text x="240" y="185" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9" fill="#0096B7" opacity="0.3">Медицинаға негізделген техникалар</text>
+    </svg>`
+  },
+  {
+    q: "20 ЖЫЛДЫҚ ТӘЖІРИБЕСІ БАР БАС ДӘРІГЕР, 10 000+ ШӘКІРТ ОҚЫТҚАН МАМАН ОҚЫТСА — СЕНЕСІЗ БЕ?",
+    sub: "Лариса Орынбасаровна — dr.orynbasarovna.clinic негізін қалаушы",
+    opts: [
+      {t:"Әрине сенемін — тәжірибе мен нәтиже маңызды!", icon:"🙌"},
+      {t:"10 000 шәкірт — бұл күшті нәтиже!", icon:"💪"},
+      {t:"Міне, осындай ұстаздан үйренгім келеді!", icon:"⭐"}
+    ],
+    svg: `<svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="480" height="200" fill="#E0F7FA" opacity="0.2"/>
+      <!-- Doctor -->
+      <circle cx="240" cy="52" r="22" fill="#B2EBF2"/>
+      <ellipse cx="240" cy="42" rx="14" ry="16" fill="#80DEEA"/>
+      <rect x="222" y="62" width="36" height="45" rx="10" fill="#fff" stroke="#00B4D8" stroke-width="1.5"/>
+      <!-- Cross -->
+      <rect x="236" y="72" width="8" height="2" rx="1" fill="#00B4D8"/><rect x="238.5" y="69.5" width="2" height="8" rx="1" fill="#00B4D8"/>
+      <!-- Stethoscope -->
+      <path d="M232 74 C224 82,224 96,238 96" stroke="#0096B7" stroke-width="1.5" fill="none" opacity="0.4"/>
+      <circle cx="238" cy="97" r="3" fill="#0096B7" opacity="0.3"/>
+      <!-- Badge: 20 years -->
+      <rect x="130" y="48" width="72" height="28" rx="14" fill="#fff" stroke="#00B4D8" stroke-width="1.5"/>
+      <text x="166" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#0096B7">20 жыл 🏆</text>
+      <!-- Badge: 10000+ -->
+      <rect x="280" y="48" width="80" height="28" rx="14" fill="#fff" stroke="#00D4AA" stroke-width="1.5"/>
+      <text x="320" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#00A085">10 000+ 🎓</text>
+      <!-- Students row -->
+      <g opacity="0.25">
+        <circle cx="170" cy="140" r="6" fill="#80DEEA"/><circle cx="170" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="190" cy="140" r="6" fill="#80DEEA"/><circle cx="190" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="210" cy="140" r="6" fill="#80DEEA"/><circle cx="210" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="230" cy="140" r="6" fill="#80DEEA"/><circle cx="230" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="250" cy="140" r="6" fill="#80DEEA"/><circle cx="250" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="270" cy="140" r="6" fill="#80DEEA"/><circle cx="270" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="290" cy="140" r="6" fill="#80DEEA"/><circle cx="290" cy="132" r="4.5" fill="#80DEEA"/>
+        <circle cx="310" cy="140" r="6" fill="#80DEEA"/><circle cx="310" cy="132" r="4.5" fill="#80DEEA"/>
+      </g>
+      <text x="240" y="164" text-anchor="middle" font-size="8" fill="#0096B7" opacity="0.35">... мыңдаған шәкірттер</text>
+      <text x="240" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9" fill="#0096B7" opacity="0.3">Лариса Орынбасаровна — Бас дәрігер</text>
+    </svg>`
+  },
+  {
+    q: "ОҚУДАН КЕЙІН ҚАЙСЫ МАМАНДЫҚ СІЗГЕ ҚЫЗЫҚ?",
+    sub: "Бір курста бірнеше бағытты меңгересіз!",
+    opts: [
+      {t:"Балалар массажисті", icon:"👶"},
+      {t:"Ересектер массажисті", icon:"🧑"},
+      {t:"От массажы маманы", icon:"🔥"},
+      {t:"Фейс массажы маманы", icon:"💆‍♀️"},
+      {t:"Жатыр көтеру массажы маманы", icon:"🌸"},
+      {t:"Бәрін бірдей меңгергім келеді!", icon:"✅"}
+    ],
+    svg: `<svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="480" height="200" fill="#E0F7FA" opacity="0.2"/>
+      <!-- Graduation cap center -->
+      <rect x="222" y="22" width="36" height="5" rx="2.5" fill="#0096B7" opacity="0.5"/>
+      <polygon points="240,12 260,22 220,22" fill="#0096B7" opacity="0.4"/>
+      <line x1="255" y1="22" x2="260" y2="35" stroke="#00B4D8" stroke-width="1.2"/>
+      <circle cx="260" cy="37" r="2.5" fill="#00B4D8"/>
+      <!-- Specialty cards -->
+      <rect x="65" y="55" width="72" height="55" rx="12" fill="#fff" stroke="#00B4D8" stroke-width="1.2"/>
+      <text x="101" y="82" text-anchor="middle" font-size="22">👶</text>
+      <text x="101" y="101" text-anchor="middle" font-size="7" fill="#0096B7" font-weight="700">Балалар</text>
+      <rect x="155" y="55" width="72" height="55" rx="12" fill="#fff" stroke="#00D4AA" stroke-width="1.2"/>
+      <text x="191" y="82" text-anchor="middle" font-size="22">🔥</text>
+      <text x="191" y="101" text-anchor="middle" font-size="7" fill="#00A085" font-weight="700">От массажы</text>
+      <rect x="245" y="55" width="72" height="55" rx="12" fill="#fff" stroke="#00B4D8" stroke-width="1.2"/>
+      <text x="281" y="82" text-anchor="middle" font-size="22">💆‍♀️</text>
+      <text x="281" y="101" text-anchor="middle" font-size="7" fill="#0096B7" font-weight="700">Фейс</text>
+      <rect x="335" y="55" width="72" height="55" rx="12" fill="#fff" stroke="#00D4AA" stroke-width="1.2"/>
+      <text x="371" y="82" text-anchor="middle" font-size="22">🌸</text>
+      <text x="371" y="101" text-anchor="middle" font-size="7" fill="#00A085" font-weight="700">Жатыр</text>
+      <!-- Center bottom -->
+      <rect x="180" y="125" width="120" height="38" rx="12" fill="#E0F7FA" stroke="#00B4D8" stroke-width="1.2"/>
+      <text x="240" y="143" text-anchor="middle" font-size="14">🧑</text>
+      <text x="240" y="157" text-anchor="middle" font-size="7" fill="#0096B7" font-weight="700">Ересектер массажы</text>
+      <!-- Connecting lines -->
+      <line x1="240" y1="30" x2="101" y2="55" stroke="#00B4D8" stroke-width="0.6" opacity="0.15"/>
+      <line x1="240" y1="30" x2="191" y2="55" stroke="#00B4D8" stroke-width="0.6" opacity="0.15"/>
+      <line x1="240" y1="30" x2="281" y2="55" stroke="#00B4D8" stroke-width="0.6" opacity="0.15"/>
+      <line x1="240" y1="30" x2="371" y2="55" stroke="#00B4D8" stroke-width="0.6" opacity="0.15"/>
+      <line x1="240" y1="30" x2="240" y2="125" stroke="#00B4D8" stroke-width="0.6" opacity="0.15"/>
+    </svg>`
+  },
+  {
+    q: "ТЕК 7 КҮНДЕ КӘСІБИ МАМАН БОЛЫП, МЕМЛЕКЕТТІК КУӘЛІК АЛУҒА ДАЙЫНСЫЗ БА?",
+    sub: "Нөлден бастап сұранысқа ие маман болып шығасыз!",
+    opts: [
+      {t:"Дайынмын! 7 күн — керемет мүмкіндік", icon:"🚀"},
+      {t:"Мемлекеттік куәлік — тамаша!", icon:"📜"},
+      {t:"Дәл осындай жылдам нәтиже іздеп жүрмін", icon:"🎯"}
+    ],
+    svg: `<svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="480" height="200" fill="#E0F7FA" opacity="0.2"/>
+      <!-- Calendar -->
+      <rect x="100" y="35" width="100" height="85" rx="12" fill="#fff" stroke="#00B4D8" stroke-width="1.5"/>
+      <rect x="100" y="35" width="100" height="24" rx="12" fill="#00B4D8" opacity="0.1"/>
+      <text x="150" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="12" fill="#0096B7">7 КҮН</text>
+      <!-- Day checks -->
+      <g font-size="12" fill="#4CAF50">
+        <text x="118" y="78">✓</text><text x="138" y="78">✓</text><text x="158" y="78">✓</text><text x="178" y="78">✓</text>
+        <text x="128" y="98">✓</text><text x="148" y="98">✓</text><text x="168" y="98">✓</text>
+      </g>
+      <!-- Arrow -->
+      <path d="M210 78 L255 78" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="260,78 253,73 253,83" fill="#00B4D8"/>
+      <!-- Certificate -->
+      <rect x="275" y="28" width="120" height="85" rx="8" fill="#FFFFF0" stroke="#00B4D8" stroke-width="1.5"/>
+      <rect x="275" y="28" width="120" height="20" rx="8" fill="#00B4D8" opacity="0.08"/>
+      <text x="335" y="43" text-anchor="middle" font-size="7" fill="#0096B7" font-weight="700" letter-spacing="0.5">МЕМЛЕКЕТТІК КУӘЛІК</text>
+      <!-- Certificate lines -->
+      <rect x="292" y="58" width="86" height="3" rx="1.5" fill="#00B4D8" opacity="0.08"/>
+      <rect x="300" y="66" width="70" height="3" rx="1.5" fill="#00B4D8" opacity="0.06"/>
+      <rect x="295" y="74" width="80" height="3" rx="1.5" fill="#00B4D8" opacity="0.08"/>
+      <!-- Stamp -->
+      <circle cx="370" cy="95" r="9" fill="none" stroke="#EF5350" stroke-width="1.2" opacity="0.3"/>
+      <text x="370" y="98" text-anchor="middle" font-size="7" fill="#EF5350" font-weight="700" opacity="0.3">✓</text>
+      <!-- Seal -->
+      <circle cx="315" cy="97" r="7" fill="#00B4D8" opacity="0.15"/>
+      <path d="M311 104 L309 115 L315 111 L321 115 L319 104" fill="#00B4D8" opacity="0.15"/>
+      <!-- Celebration person -->
+      <g transform="translate(240,145)">
+        <circle cx="0" cy="0" r="10" fill="#B2EBF2"/>
+        <ellipse cx="0" cy="-7" rx="7" ry="8" fill="#80DEEA"/>
+        <line x1="-10" y1="2" x2="-22" y2="-12" stroke="#80DEEA" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="10" y1="2" x2="22" y2="-12" stroke="#80DEEA" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <text x="240" y="185" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9" fill="#0096B7" opacity="0.3">Нөлден маманға — 7 күнде</text>
+    </svg>`
+  },
+  {
+    q: "ЛАРИСА ОРЫНБАСАРОВНА ЖЕКЕ ӨЗІҢІЗГЕ КЕҢЕС БЕРСЕ, КУРСҚА ТІРКЕЛУГЕ ДАЙЫНСЫЗ БА?",
+    sub: "Остеопатия · Массаж · Моторный онтогенез — бәрін бір жерден",
+    opts: [
+      {t:"Иә, қазір тіркелгім келеді!", icon:"✅"},
+      {t:"Алдымен сұрақтарым бар — хабарласайын", icon:"📞"},
+      {t:"Толығырақ ақпарат алғым келеді", icon:"💬"}
+    ],
+    svg: `<svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="480" height="200" fill="#E8F5E9" opacity="0.3"/>
+      <!-- Sunrise glow -->
+      <circle cx="240" cy="150" r="70" fill="#FFE082" opacity="0.08"><animate attributeName="r" values="65;78;65" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="240" cy="150" r="48" fill="#FFE082" opacity="0.1"/>
+      <!-- Rays -->
+      <line x1="240" y1="75" x2="240" y2="52" stroke="#FFD54F" stroke-width="1.5" opacity="0.2"/>
+      <line x1="278" y1="85" x2="298" y2="65" stroke="#FFD54F" stroke-width="1.5" opacity="0.18"/>
+      <line x1="202" y1="85" x2="182" y2="65" stroke="#FFD54F" stroke-width="1.5" opacity="0.18"/>
+      <line x1="305" y1="110" x2="325" y2="102" stroke="#FFD54F" stroke-width="1" opacity="0.12"/>
+      <line x1="175" y1="110" x2="155" y2="102" stroke="#FFD54F" stroke-width="1" opacity="0.12"/>
+      <!-- Confident person -->
+      <circle cx="240" cy="100" r="15" fill="#B2EBF2"/>
+      <ellipse cx="240" cy="90" rx="10" ry="12" fill="#80DEEA"/>
+      <rect x="228" y="108" width="24" height="35" rx="7" fill="#fff" stroke="#00B4D8" stroke-width="1.5"/>
+      <!-- Arms open -->
+      <line x1="228" y1="116" x2="205" y2="98" stroke="#80DEEA" stroke-width="3" stroke-linecap="round"/>
+      <line x1="252" y1="116" x2="275" y2="98" stroke="#80DEEA" stroke-width="3" stroke-linecap="round"/>
+      <!-- Stars -->
+      <circle cx="178" cy="72" r="3" fill="#00B4D8" opacity="0.3"><animate attributeName="opacity" values="0.15;0.5;0.15" dur="1.5s" repeatCount="indefinite"/></circle>
+      <circle cx="308" cy="68" r="2.5" fill="#00D4AA" opacity="0.25"><animate attributeName="opacity" values="0.1;0.45;0.1" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="195" cy="55" r="2" fill="#00B4D8" opacity="0.2"><animate attributeName="opacity" values="0.1;0.4;0.1" dur="2.5s" repeatCount="indefinite"/></circle>
+      <!-- WA hint -->
+      <rect x="205" y="160" width="70" height="22" rx="11" fill="#25D366" opacity="0.12"/>
+      <text x="240" y="175" text-anchor="middle" font-size="8" fill="#128C7E" font-weight="700" opacity="0.5">WhatsApp →</text>
+    </svg>`
+  }
+];
+
+let current = 0;
+const answers = [];
+
+function buildSteps(){
+  const w = document.getElementById('stepInds');
+  w.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const d=document.createElement('div');
+    d.className='step-ind'+(i<current?' done':'')+(i===current?' active':'');
+    w.appendChild(d);
+  }
+}
+function updateProgress(){
+  const pct = Math.round((current/TOTAL)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = `Сұрақ ${current+1} / ${TOTAL}`;
+  document.getElementById('progressPct').textContent = pct+'%';
+  buildSteps();
+}
+
+function startQuiz(){
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizSection').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ(){
+  const q = questions[current];
+  const card = document.getElementById('quizCard');
+  card.style.animation='none';card.offsetHeight;card.style.animation='slideUp .45s cubic-bezier(.23,1,.32,1)';
+
+  document.getElementById('cardVisual').innerHTML = q.svg;
+  document.getElementById('qBadge').textContent = `Сұрақ ${current+1}`;
+  document.getElementById('qTitle').textContent = q.q;
+  document.getElementById('qSub').textContent = q.sub||'';
+  updateProgress();
+
+  const wrap = document.getElementById('optsWrap');
+  wrap.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const div = document.createElement('div');
+    div.className='opt';
+    div.innerHTML=`<div class="opt-icon"><span>${o.icon}</span></div><div class="opt-text">${o.t}</div><div class="opt-check"></div>`;
+    div.onclick=()=>pickOpt(o.t,div);
+    div.style.opacity='0';div.style.transform='translateY(12px)';
+    setTimeout(()=>{div.style.transition='all .3s cubic-bezier(.23,1,.32,1)';div.style.opacity='1';div.style.transform='translateY(0)'},55*(i+1));
+    wrap.appendChild(div);
+  });
+}
+
+function pickOpt(text,el){
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[current]=text;
+  setTimeout(()=>{
+    current++;
+    if(current<questions.length) renderQ();
+    else showResult();
+  },420);
+}
+
+function showResult(){
+  document.getElementById('quizSection').classList.add('hidden');
+  const labels=["Мақсат","30+ диагноз","Ұстаз","Мамандық","7 күн + куәлік","Тіркелу"];
+  const lines=[`📋 Dr. Orynbasarovna — Квиз нәтижесі`,``];
+  answers.forEach((a,i)=>lines.push(`${i+1}. ${labels[i]}: ${a}`));
+  lines.push('','Толығырақ ақпарат алғым келеді 🙏');
+  const waURL=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+  const res=document.getElementById('resultSection');
+  res.classList.remove('hidden');
+  res.innerHTML=`
+  <div class="result-card">
+    <div class="result-hero">
+      <svg viewBox="0 0 200 180" fill="none"><circle cx="100" cy="90" r="70" fill="#C8E6C9" opacity="0.4"/><circle cx="100" cy="90" r="50" fill="#A5D6A7" opacity="0.35"/><circle cx="100" cy="90" r="32" fill="#81C784" opacity="0.3"/><path d="M80 90 L94 104 L122 76" stroke="#2E7D32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="result-body">
+      <h2>🎉 Тамаша! Сіз дұрыс жолдасыз!</h2>
+      <div class="doc-line">Лариса Орынбасаровна сізді күтіп тұр</div>
+      <p>Сіздің жауаптарыңыз бойынша жеке кеңес дайындадық. Толығырақ білу үшін WhatsApp-қа жазыңыз!</p>
+      <div class="facts-grid">
+        <div class="fact-row"><div class="fact-icon">👩‍⚕️</div><div class="fact-txt"><strong>20 жыл</strong> тәжірибесі бар бас дәрігер оқытады</div></div>
+        <div class="fact-row"><div class="fact-icon">🎓</div><div class="fact-txt"><strong>7 күнде</strong> нөлден кәсіби маман боласыз</div></div>
+        <div class="fact-row"><div class="fact-icon">📜</div><div class="fact-txt"><strong>Мемлекеттік үлгідегі куәлік</strong> аласыз</div></div>
+        <div class="fact-row"><div class="fact-icon">🩺</div><div class="fact-txt"><strong>30+ диагнозды</strong> емдеуді үйренесіз</div></div>
+        <div class="fact-row"><div class="fact-icon">🔥</div><div class="fact-txt"><strong>5 мамандық</strong> бір курста: балалар, ересек, от, фейс, жатыр</div></div>
+      </div>
+      <div class="answers-wrap">
+        ${answers.map((a,i)=>`<div class="ans-item"><span class="n">${i+1}.</span><span>${labels[i]}: <strong>${a}</strong></span></div>`).join('')}
+      </div>
+      <a href="${waURL}" target="_blank" class="wa-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp-қа өту
+      </a>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
