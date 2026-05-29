@@ -308,31 +308,51 @@ body{
 .fact-txt{font-size:0.8rem;color:var(--text-mid);font-weight:500;line-height:1.35}
 .fact-txt strong{color:var(--text);font-weight:700}
 
-.answers-wrap{
-  text-align:left;padding:14px;border-radius:var(--radius-xs);
-  background:var(--bg-light);border:1px solid var(--border);margin-bottom:20px;
+.wa-preview-section{margin-bottom:20px;text-align:left}
+.wa-preview-label{
+  font-size:0.72rem;font-weight:700;color:var(--text-light);
+  text-transform:uppercase;letter-spacing:0.6px;
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;
 }
-.ans-item{
-  display:flex;gap:8px;padding:4px 0;font-size:0.78rem;color:var(--text-mid);
+.wa-preview-label::before{
+  content:'';width:8px;height:8px;border-radius:50%;background:#25D366;flex-shrink:0;
 }
-.ans-item .n{color:var(--primary);font-weight:800;min-width:16px}
-.ans-item strong{color:var(--text)}
+.wa-preview-bg{
+  background:#E5DDD5;border-radius:16px;padding:14px 12px 10px;
+}
+.wa-bubble{
+  background:#DCF8C6;border-radius:14px 14px 4px 14px;
+  padding:14px 16px 22px;
+  font-size:0.82rem;line-height:1.7;color:#111;
+  position:relative;box-shadow:0 1px 3px rgba(0,0,0,0.12);
+  white-space:pre-line;
+}
+.wa-bubble b{font-weight:700;color:#000}
+.wa-bubble-tail{
+  position:absolute;bottom:8px;right:12px;
+  font-size:0.65rem;color:#53bdeb;font-weight:600;letter-spacing:-1px;
+}
+.wa-notice{
+  font-size:0.7rem;color:var(--text-light);text-align:center;
+  margin-top:8px;font-style:italic;
+}
 
 .wa-btn{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:15px 36px;border-radius:14px;border:none;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:16px 20px;border-radius:14px;border:none;
   background:linear-gradient(135deg,#25D366,#20BA5C);
-  color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:0.95rem;
+  color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;
   cursor:pointer;transition:all .3s;text-decoration:none;
-  box-shadow:0 4px 20px rgba(37,211,102,0.3);
+  box-shadow:0 4px 20px rgba(37,211,102,0.35);
   animation:waPulse 2.5s infinite;
 }
-.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,0.45)}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,0.5)}
 @keyframes waPulse{
-  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.3)}
-  50%{box-shadow:0 4px 32px rgba(37,211,102,0.55)}
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.35)}
+  50%{box-shadow:0 6px 32px rgba(37,211,102,0.6)}
 }
-.wa-btn svg{width:20px;height:20px}
+.wa-btn svg{width:22px;height:22px;flex-shrink:0}
+.wa-btn-sub{font-size:0.72rem;font-weight:500;opacity:0.85;display:block;margin-top:1px}
 
 .hidden{display:none!important}
 
@@ -746,15 +766,33 @@ function pickOpt(text,el){
 
 function showResult(){
   document.getElementById('quizSection').classList.add('hidden');
-  const labels=["Мақсат","30+ диагноз","Ұстаз","Мамандық","7 күн + куәлік","Тіркелу"];
-  const lines=[`📋 Dr. Orynbasarovna — Квиз нәтижесі`,``];
-  answers.forEach((a,i)=>lines.push(`${i+1}. ${labels[i]}: ${a}`));
-  lines.push('','Толығырақ ақпарат алғым келеді 🙏');
-  const waURL=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 
-  const res=document.getElementById('resultSection');
+  const icons = ["🎯","💡","⭐","💆","🚀","✅"];
+  const labels = ["Мақсатым","Массаж туралы","Ұстазға сенімім","Таңдаған мамандығым","7 күнге дайындығым","Менің шешімім"];
+
+  // WhatsApp message — жылы, жеке, *bold* форматымен
+  const waLines = [
+    "Сәлем! 👋 Квизден өттім.",
+    "",
+    ...answers.map((a,i) => `${icons[i]} *${labels[i]}:*\n${a}`),
+    "",
+    "Жеке кеңес алғым келеді — қашан сөйлесе аламыз? 🙏"
+  ];
+  const waText = waLines.join('\n');
+  const waURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+  // HTML preview — <b> тегімен сол хабарламаны әдемі көрсету
+  const previewHTML = [
+    "Сәлем! 👋 Квизден өттім.",
+    "",
+    ...answers.map((a,i) => `${icons[i]} <b>${labels[i]}:</b>\n${a}`),
+    "",
+    "Жеке кеңес алғым келеді — қашан сөйлесе аламыз? 🙏"
+  ].join('\n');
+
+  const res = document.getElementById('resultSection');
   res.classList.remove('hidden');
-  res.innerHTML=`
+  res.innerHTML = `
   <div class="result-card">
     <div class="result-hero">
       <svg viewBox="0 0 200 180" fill="none"><circle cx="100" cy="90" r="70" fill="#C8E6C9" opacity="0.4"/><circle cx="100" cy="90" r="50" fill="#A5D6A7" opacity="0.35"/><circle cx="100" cy="90" r="32" fill="#81C784" opacity="0.3"/><path d="M80 90 L94 104 L122 76" stroke="#2E7D32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -762,20 +800,26 @@ function showResult(){
     <div class="result-body">
       <h2>🎉 Тамаша! Сіз дұрыс жолдасыз!</h2>
       <div class="doc-line">Лариса Орынбасаровна сізді күтіп тұр</div>
-      <p>Сіздің жауаптарыңыз бойынша жеке кеңес дайындадық. Толығырақ білу үшін WhatsApp-қа жазыңыз!</p>
+      <p>Жауаптарыңыз негізінде <strong>жеке кеңес</strong> дайындалды. Батырманы басыңыз — хабарлама автоматты жіберіледі.</p>
       <div class="facts-grid">
         <div class="fact-row"><div class="fact-icon">👩‍⚕️</div><div class="fact-txt"><strong>20 жыл</strong> тәжірибесі бар бас дәрігер оқытады</div></div>
         <div class="fact-row"><div class="fact-icon">🎓</div><div class="fact-txt"><strong>7 күнде</strong> нөлден кәсіби маман боласыз</div></div>
         <div class="fact-row"><div class="fact-icon">📜</div><div class="fact-txt"><strong>Мемлекеттік үлгідегі куәлік</strong> аласыз</div></div>
         <div class="fact-row"><div class="fact-icon">🩺</div><div class="fact-txt"><strong>30+ диагнозды</strong> емдеуді үйренесіз</div></div>
-        <div class="fact-row"><div class="fact-icon">🔥</div><div class="fact-txt"><strong>5 мамандық</strong> бір курста: балалар, ересек, от, фейс, жатыр</div></div>
       </div>
-      <div class="answers-wrap">
-        ${answers.map((a,i)=>`<div class="ans-item"><span class="n">${i+1}.</span><span>${labels[i]}: <strong>${a}</strong></span></div>`).join('')}
+      <div class="wa-preview-section">
+        <div class="wa-preview-label">WhatsApp-қа осылай жіберіледі</div>
+        <div class="wa-preview-bg">
+          <div class="wa-bubble">${previewHTML}<span class="wa-bubble-tail">✓✓</span></div>
+        </div>
+        <div class="wa-notice">Хабарлама автоматты толтырылады — тек жіберу батырмасын басыңыз</div>
       </div>
       <a href="${waURL}" target="_blank" class="wa-btn">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        WhatsApp-қа өту
+        <span>
+          WhatsApp-қа жіберу
+          <span class="wa-btn-sub">Хабарлама дайын — тек жіберіңіз ✓</span>
+        </span>
       </a>
     </div>
   </div>`;
